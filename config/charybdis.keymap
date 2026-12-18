@@ -26,6 +26,15 @@
         };
     };
 
+    macros {
+        /* BT_SEL alone leaves the preferred output on USB. Param: profile index. */
+        ZMK_MACRO1(ble_to,
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&out OUT_BLE>, <&macro_param_1to2>, <&bt BT_SEL MACRO_PLACEHOLDER>;
+        )
+    };
+
     /* Trackball: mouse move on base layer */
 
     trackball_listener {
@@ -111,7 +120,7 @@
             bindings = <
 &ext_power EP_TOG  &trans        &trans        &trans        &trans        &trans          &trans  &trans  &trans  &trans  &trans  &trans
 &trans             &out OUT_USB  &out OUT_TOG  &trans        &trans        &trans          &trans  &trans  &trans  &trans  &trans  &trans
-&bt BT_CLR         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &trans  &trans  &trans  &trans  &trans  &trans
+&bt BT_CLR         &ble_to 0     &ble_to 1     &ble_to 2     &ble_to 3     &ble_to 4       &trans  &trans  &trans  &trans  &trans  &trans
 &trans             &trans        &trans        &trans        &trans        &trans          &trans  &trans  &trans  &trans  &trans  &trans
                                                &trans        &trans        &trans          &trans  &trans
                                                              &trans        &trans          &trans
